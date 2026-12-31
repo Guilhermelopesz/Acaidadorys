@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cardápio de Açaí</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--acai:#3B0764;--uva:#581C87;--fundo:#F8FAFC;--verde:#16A34A;--texto:#1E1B2E;--borda:#E9D5FF}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.4 Nunito,system-ui,sans-serif;background:var(--fundo);color:var(--texto);padding-bottom:160px}
+h1,h2,h3,legend,.preco{font-family:'Baloo 2',system-ui,sans-serif}
+header{background:var(--acai);color:#fff;text-align:center;padding:24px 16px 28px;border-radius:0 0 50% 50%/0 0 28px 28px}
+.logo{width:104px;height:104px;margin:0 auto 8px;border-radius:50%;border:3px solid var(--borda);background:var(--acai);overflow:hidden;display:grid;place-items:center;font-size:48px}
+.logo img{width:100%;height:100%;object-fit:cover;object-position:center;border-radius:50%}
+.alerta{background:#FEF3C7;border:3px solid #F59E0B;border-radius:12px;padding:12px;font-weight:700;margin:12px 0}
+#qr{display:block;width:220px;max-width:100%;margin:12px auto}
+nav{position:sticky;top:0;z-index:2;display:flex;gap:8px;overflow-x:auto;padding:10px 16px;background:var(--fundo)}
+nav a{white-space:nowrap;padding:8px 16px;border-radius:99px;border:2px solid var(--borda);color:var(--uva);font-weight:700;text-decoration:none}
+main,nav{max-width:640px;margin:auto}
+section{padding:8px 16px;scroll-margin-top:60px}
+h2{color:var(--acai);margin:8px 0}
+#menu h2{background:var(--acai);color:#fff;border-radius:12px;padding:8px 14px;margin:16px 0 12px}
+.card{display:flex;gap:12px;background:#fff;border:1px solid var(--borda);border-radius:18px;padding:12px;margin-bottom:10px}
+.foto{width:92px;height:92px;flex:none;border-radius:14px;background:#F3E8FF;display:grid;place-items:center;font-size:36px;overflow:hidden}
+.foto img{width:100%;height:100%;object-fit:cover}
+.info{flex:1;min-width:0}.info p{font-size:14px;color:#64607A}
+.linha{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px}
+.preco{color:var(--uva);font-weight:800;font-size:18px}
+button{font:700 15px Nunito,system-ui,sans-serif;border:0;border-radius:12px;padding:11px 16px;cursor:pointer;background:var(--verde);color:#fff}
+button:active{transform:scale(.96)}button:disabled{opacity:.5}
+.sec{background:#F3E8FF;color:var(--acai)}
+.barra{position:fixed;left:12px;right:12px;bottom:68px;max-width:616px;margin:auto;display:flex;justify-content:space-between;padding:16px;z-index:3;box-shadow:0 8px 24px #3b076455}
+[hidden]{display:none!important}
+dialog{border:0;border-radius:22px 22px 0 0;width:100%;max-width:640px;max-height:92dvh;margin:auto auto 0;padding:16px 16px calc(24px + env(safe-area-inset-bottom));color:var(--texto);overflow-y:auto}
+dialog::backdrop{background:#1e0536aa}
+.topo{display:flex;justify-content:space-between;align-items:center;gap:8px}
+fieldset{border:0;margin:14px 0}legend{font-size:18px;color:var(--acai);font-weight:800}
+small{color:#64607A}
+.op{display:flex;gap:10px;align-items:center;padding:11px;border:2px solid var(--borda);border-radius:12px;margin-top:6px}
+.op span{flex:1}.op:has(:checked){border-color:var(--uva);background:#FAF5FF}.op:has(:disabled){opacity:.4}
+input[type=radio],input[type=checkbox]{width:20px;height:20px;accent-color:var(--uva)}
+.campo{width:100%;font:inherit;padding:12px;border:2px solid var(--borda);border-radius:12px;margin-top:8px}
+.full{width:100%;margin-top:12px}
+.copo{border:2px solid var(--borda);border-radius:14px;padding:0 10px 10px;margin:8px 0}
+.abas{display:flex;gap:6px;overflow-x:auto}.abas button{white-space:nowrap}.abas .ativa{background:var(--uva);color:#fff}
+.insta{display:inline-block;margin-top:10px;padding:8px 16px;border-radius:99px;background:#FDE047;color:var(--acai);font-weight:700;text-decoration:none}
+.bolas{display:flex;align-items:center;gap:8px;margin-top:8px}.bolas span{flex:1}.bolas input{width:52px;margin:0;text-align:center;padding:10px 2px}
+.tag{font-size:12px;background:#FDE047;color:var(--acai);border-radius:99px;padding:2px 8px}
+.logo.gira{animation:gira .6s ease}@keyframes gira{50%{transform:rotate(180deg) scale(1.12)}to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.logo.gira{animation:none}}
+.kg{margin:12px 16px;padding:14px;text-align:center;background:#FEF3C7;border:3px solid #F59E0B;border-radius:16px}
+.kg .preco{font-size:30px;display:block}
+#qtdN::placeholder{font-size:13px}
+#toast{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:var(--verde);color:#fff;padding:10px 18px;border-radius:99px;z-index:9;white-space:nowrap}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><img src="logo.png" alt="Logo" onerror="this.parentNode.textContent='🍇'"></div>
+  <h1 id="nomeLoja"></h1>
+  <p>Monte seu copo do seu jeito</p>
+  <a class="insta" href="https://www.instagram.com/dorysacaiteria/" target="_blank" rel="noopener noreferrer">📸 Instagram @dorysacaiteria</a>
+</header>
+<div class="kg">⚖️ Açaí, sorvete e milk-shake por peso<span class="preco" id="precoKg"></span></div>
+<nav id="nav"></nav>
+<main id="menu"><section>Carregando cardápio…</section></main>
+<main id="avaliacoes" hidden>
+  <section><h2>Avaliações ⭐</h2><div id="listaAv"></div>
+    <div class="card"><div class="info">
+      <h3>Deixe sua avaliação</h3>
+      <select class="campo" id="avNota" aria-label="Nota"><option value="">Escolha a nota</option><option value="5">⭐⭐⭐⭐⭐ (5)</option><option value="4">⭐⭐⭐⭐ (4)</option><option value="3">⭐⭐⭐ (3)</option><option value="2">⭐⭐ (2)</option><option value="1">⭐ (1)</option></select>
+      <input class="campo" id="avNome" maxlength="40" placeholder="Seu nome">
+      <textarea class="campo" id="avTexto" maxlength="200" placeholder="Seu comentário"></textarea>
+      <select class="campo" id="avUnidade" aria-label="Unidade"></select>
+      <button class="full" id="enviarAv">Enviar Avaliação</button>
+    </div></div>
+  </section>
+</main>
+<button class="barra" id="barra" hidden></button>
+<div id="toast" role="status" hidden></div>
+
+<dialog id="montar"></dialog>
+
+<dialog id="carrinho">
+  <div class="topo"><h2>Seu pedido</h2><button class="sec" data-fechar>Fechar</button></div>
+  <div id="itens"></div>
+  <input class="campo" id="nome" placeholder="Seu nome">
+  <fieldset id="unidades"><legend>Em qual unidade quer pedir? (obrigatório)</legend></fieldset>
+  <fieldset><legend>Como quer receber?</legend>
+    <label class="op"><input type="radio" name="tipo" value="Entrega" checked><span>Entrega</span></label>
+    <label class="op"><input type="radio" name="tipo" value="Retirada"><span>Retirar no local</span></label>
+    <div id="endereco">
+      <input class="campo" id="rua" placeholder="Rua">
+      <input class="campo" id="numero" placeholder="Número">
+      <input class="campo" id="bairro" placeholder="Bairro">
+      <input class="campo" id="ref" placeholder="Ponto de referência">
+    </div>
+  </fieldset>
+  <fieldset><legend>Pagamento</legend>
+    <label class="op"><input type="radio" name="pag" value="Pix" checked><span>Pix</span></label>
+    <label class="op"><input type="radio" name="pag" value="Dinheiro"><span>Dinheiro</span></label>
+    <input class="campo" id="troco" inputmode="decimal" maxlength="12" placeholder="Precisa de troco? Para quanto?" hidden>
+  </fieldset>
+  <div id="totais"></div>
+  <button class="full" id="enviar">Finalizar pedido</button>
+  <button class="sec full avaliarPos" hidden>⭐ Avaliar a loja</button>
+</dialog>
+
+<dialog id="telaPix">
+  <div class="topo"><h2>Pagamento via Pix</h2><button class="sec" data-fechar>Voltar</button></div>
+  <p class="alerta">⚠️ Só faça o Pix DEPOIS que o atendente confirmar seu pedido e informar no WhatsApp o valor exato da balança.</p>
+  <p class="preco" id="unidadePix"></p>
+  <div id="resumoPix"></div>
+  <button class="full" id="enviarPix">1. Enviar pedido no WhatsApp</button>
+  <p style="margin-top:14px">2. Após a confirmação, pague com a chave ou o QR Code e envie o comprovante.</p>
+  <p class="campo" id="chave" style="word-break:break-all"></p>
+  <button class="sec full" id="copiar">Copiar chave Pix</button>
+  <img id="qr" alt="QR Code Pix" hidden>
+  <button class="sec full avaliarPos" hidden>⭐ Avaliar a loja</button>
+</dialog>
+
+<script>
+/* ===== CONFIGURE AQUI ===== */
+const URL_PLANILHA_CSV = "https://docs.google.com/spreadsheets/d/1Kayl9TKKE2k81kYwvnKFMlkSjY-KwuxxWSTtkIGpUvw/export?format=csv";
+const CFG = {
+  nome: "Sua Açaiteria",
+  unidades: [
+    // >>> UNIDADE 1: preencha o nome e o WhatsApp (55 + DDD + número, só dígitos)
+    { nome: "Unidade 1", whatsapp: "5588900000001" },
+    // >>> UNIDADE 2: preencha o nome e o WhatsApp (55 + DDD + número, só dígitos)
+    { nome: "Unidade 2", whatsapp: "5588900000002" }
+  ],
+  // >>> QR CODE PIX: coloque o nome do arquivo (ex.: "qrcode.png", na mesma pasta) ou o link da imagem
+  qrPix: "qrcode.png",
+  chavePix: "sua-chave-pix",
+  // >>> PREÇO DO QUILO: edite só o número (use ponto nos centavos, ex.: 49.90)
+  precoKg: 49.90,
+  // >>> ESTIMATIVA: peso médio de 1 bola e de 1 adicional (gramas) e margem (0.15 = 15% para menos e para mais)
+  gramasBola: 80,
+  gramasAdicional: 20,
+  margem: 0.15,
+};
+
+/* Usado só se a planilha não carregar */
+const DEMO = `nome,categoria,disponivel
+Açaí Tradicional,Sabores,sim
+Açaí com Banana,Sabores,sim
+Sorvete de Ninho,Sabores,sim
+Sorvete de Cupuaçu,Sabores,sim
+Sorvete de Chocolate,Sabores,sim
+Granola,Adicionais,sim
+Paçoca,Adicionais,sim
+Leite em Pó,Adicionais,sim
+Banana,Adicionais,sim
+Morango,Adicionais,sim
+Gotas de Chocolate,Adicionais,sim
+KitKat,Adicionais,sim
+Nutella,Coberturas,sim
+Creme de Ninho,Coberturas,sim
+Creme de Pistache,Coberturas,sim
+Leite Condensado,Coberturas,sim
+Calda de Morango,Coberturas,sim
+Morango,Milk-shake,sim
+Chocolate,Milk-shake,sim
+Ninho,Milk-shake,sim
+Açaí,Milk-shake,sim`;
+
+const $ = s => document.querySelector(s);
+const brl = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const esc = s => String(s||"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const sem = s => String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim().toLowerCase();
+const num = s => { s=String(s||"").replace(/[^\d.,]/g,""); if(s.includes(",")) s=s.replace(/\./g,"").replace(",","."); return parseFloat(s)||0; };
+const marcados = n => [...document.querySelectorAll(`[name=${n}]:checked`)];
+const valor = n => marcados(n)[0].value;
+let produtos = [], carrinho = [];
+
+/* Anti-XSS: remove scripts, tags HTML, sinais < > e caracteres de controle */
+function limpar(texto, max=200){
+  return String(texto||"")
+    .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,"")
+    .replace(/<\/?[a-z!][^>]*>/gi,"")
+    .replace(/[<>]/g,"")
+    .replace(/javascript\s*:/gi,"")
+    .replace(/[\u0000-\u001F\u007F]/g," ")
+    .slice(0,max);
+}
+document.addEventListener("input",e=>{
+  const c=e.target;
+  if(c.matches("textarea,input.campo") && /[<>]/.test(c.value)) c.value=limpar(c.value);
+});
+
+function csv(t){
+  const L=[[""]]; let q=false;
+  for(let i=0;i<t.length;i++){
+    const c=t[i], r=L[L.length-1];
+    if(c=='"'){ if(q&&t[i+1]=='"'){r[r.length-1]+='"';i++} else q=!q }
+    else if(c==","&&!q) r.push("");
+    else if(c=="\n"&&!q) L.push([""]);
+    else if(c!="\r") r[r.length-1]+=c;
+  }
+  const h=L.shift().map(sem);
+  return L.map(r=>Object.fromEntries(h.map((k,i)=>[k,(r[i]||"").trim()]))).filter(p=>p.nome);
+}
+
+const GRUPOS = {sabor:"sabores",adicional:"adicionais",milkshake:"milk",sabores:"sabores",adicionais:"adicionais",gratis:"adicionais",coberturas:"coberturas",cremes:"coberturas",caldas:"coberturas","milk-shake":"milk"};
+const lista = g => produtos.filter(p=>GRUPOS[sem(p.categoria)]==g);
+const AVISO_PESO = "⚖️ Pedido por peso: o valor final será informado pelo atendente no WhatsApp após a pesagem na loja.";
+const AVISO_ESTIMADO = "⚖️ Atenção: Este é apenas um valor estimado. O valor exato será informado pelo atendente no WhatsApp após a pesagem na loja.";
+const gramas = i => i.bolas*CFG.gramasBola + i.nAd*CFG.gramasAdicional;
+const faixa = g => `Valor estimado: ${brl(g/1000*CFG.precoKg*(1-CFG.margem))} a ${brl(g/1000*CFG.precoKg*(1+CFG.margem))}`;
+/* Faixa somada dos copos; milk-shake fica de fora (não tem bolas) */
+function resumoValor(){
+  const copos=carrinho.filter(i=>i.copo);
+  if(!copos.length) return {texto:"",aviso:AVISO_PESO};
+  const extra=carrinho.length>copos.length?" (sem contar o milk-shake)":"";
+  return {texto:faixa(copos.reduce((t,i)=>t+gramas(i),0))+extra, aviso:AVISO_ESTIMADO};
+}
+const htmlResumo = () => { const r=resumoValor(); return `${r.texto?`<p class="preco">${r.texto}</p>`:""}<p class="alerta">${r.aviso}</p>`; };
+
+async function carregar(){
+  try{
+    if(!URL_PLANILHA_CSV) throw 0;
+    const r=await fetch(URL_PLANILHA_CSV,{cache:"no-store"});
+    if(!r.ok) throw 0;
+    produtos=csv(await r.text());
+    if(!produtos.length || !lista("sabores").length) throw 0;
+    const kg=produtos.find(p=>sem(p.categoria)=="config"&&sem(p.nome)=="preco_kg");
+    if(kg&&num(kg.valor)>0){ CFG.precoKg=num(kg.valor); $("#precoKg").textContent=brl(CFG.precoKg)+" / kg"; }
+  }catch(e){
+    produtos=csv(DEMO);
+  }
+  mostrarAvaliacoes(produtos.filter(p=>sem(p.categoria)=="feedback"&&p.valor));
+  produtos=produtos.filter(p=>sem(p.disponivel)!="nao");
+  const cats=[["acai","Açaí / Sorvete","🍨","Escolha os sabores, adicionais e coberturas de cada copo","copos","Montar copos"],
+    ["milk","Milk-shake","🥤","Escolha os sabores e adicionais","milk","Montar milk-shake"]];
+  $("#nav").innerHTML=cats.map(c=>`<a href="#${c[0]}">${c[1]}</a>`).join("")+`<a href="#avaliacoes">Avaliações ⭐</a>`;
+  $("#menu").innerHTML=cats.map(([id,t,ic,desc,m,bt])=>`<section id="${id}"><h2>${t}</h2><article class="card"><div class="foto">${ic}</div><div class="info">
+    <h3>${t}</h3><p>${desc}</p><div class="linha"><span class="preco">Por peso</span><button data-abrir="${m}">${bt}</button></div></div></article></section>`).join("");
+}
+
+const esgotado = p => sem(p.valor)=="esgotado";
+const opcao = (name,p) => `<label class="op"><input type="checkbox" name="${name}" value="${produtos.indexOf(p)}"${esgotado(p)?" disabled":""}><span>${esc(p.nome)}</span>${esgotado(p)?'<b class="tag">Esgotado</b>':""}</label>`;
+const bloco = (titulo,g,name) => lista(g).length?`<fieldset><legend>${titulo}</legend>${lista(g).map(p=>opcao(name,p)).join("")}</fieldset>`:"";
+const MAX_COPOS = 30, DICA_QTD = "Se for mais de 3 copos, digite a quantidade";
+let modo="copos", aba=0;
+
+const obs = t => `<textarea class="campo obs" maxlength="200" placeholder="${t}"></textarea>`;
+const linhaBola = (p,i) => `<div class="bolas" data-linha="${produtos.indexOf(p)}" hidden><span>${esc(p.nome)}</span>
+  <button class="sec" data-bola="-1" aria-label="Menos uma bola">−</button><input class="campo bola" type="number" value="1" min="1" max="10" readonly aria-label="Bolas de ${esc(p.nome)}"><button class="sec" data-bola="1" aria-label="Mais uma bola">+</button></div>`;
+const htmlCopo = i => `<div class="abas">${["Sabor","Bolas","Adicionais"].map((t,k)=>`<button class="sec" data-etapa="${k+1}">${k+1}. ${t}</button>`).join("")}</div>
+  <div data-passo="1">${bloco("Sabores de açaí / sorvete","sabores","sab_"+i)}<p><small>Ao escolher um sabor, você segue para as bolas.</small></p></div>
+  <div data-passo="2"><fieldset><legend>Quantas bolas?</legend>${lista("sabores").map(p=>linhaBola(p,i)).join("")}</fieldset>
+    <button class="full sec" data-etapa="1">+ Escolher outro sabor</button><button class="full" data-etapa="3">Continuar para adicionais</button></div>
+  <div data-passo="3">${bloco("Adicionais","adicionais","adi_"+i)}${bloco("Coberturas","coberturas","cob_"+i)}${obs("Observação deste copo")}
+    <button class="full concluir">Concluir copo ${i+1}</button></div>`;
+/* Sabores marcados no copo, cada um com sua quantidade de bolas */
+const bolasCopo = (d,i) => [...d.querySelectorAll(`[name=sab_${i}]:checked`)].map(e=>({nome:produtos[e.value].nome, n:Number(d.querySelector(`[data-linha="${e.value}"] .bola`).value)||1}));
+const topo = t => `<div class="topo"><h2>${t}</h2><button class="sec" data-fechar>Fechar</button></div>`;
+
+function abrirMontagem(m){
+  modo=m; aba=0;
+  $("#montar").innerHTML = m=="copos" ? `${topo("Monte seus copos")}
+  <fieldset><legend>Quantos copos?</legend>
+    <label class="op"><input type="radio" name="qtd" value="1" checked><span>1 copo</span></label>
+    <label class="op"><input type="radio" name="qtd" value="2"><span>2 copos</span></label>
+    <input class="campo" type="number" id="qtdN" min="3" max="${MAX_COPOS}" step="1" inputmode="numeric" placeholder="${DICA_QTD}" aria-label="Quantidade a partir de 3 copos">
+    <small>3+ copos: de 3 a ${MAX_COPOS}</small>
+  </fieldset>
+  <div class="abas" id="abas"></div>
+  <div id="copos"></div>
+  <button class="full sec" id="repetir">Repetir mesmo sabor/montagem em todos</button>
+  <p class="alerta" id="igual" role="status" hidden></p>
+  <button class="full" id="add"></button>`
+  : `${topo("Monte seu milk-shake")}${bloco("Sabores","milk","mk")}${bloco("Adicionais","adicionais","madi")}${bloco("Coberturas","coberturas","mcob")}${obs("Observação do milk-shake")}
+  <fieldset><legend>Quantidade</legend><input class="campo" type="number" id="qtdM" min="1" max="${MAX_COPOS}" value="1" inputmode="numeric" aria-label="Quantidade de milk-shakes"></fieldset>
+  <button class="full" id="addMilk"></button>`;
+  m=="copos"?ajustarCopos():atualizarMontagem();
+  $("#montar").showModal();
+  $("#montar").scrollTop=0;
+}
+
+/* Retorna 0 se a quantidade digitada for inválida */
+function quantidade(){
+  const r=marcados("qtd")[0];
+  if(r) return Number(r.value);
+  const n=Number($("#qtdN").value);
+  return Number.isInteger(n)&&n>=3&&n<=MAX_COPOS?n:0;
+}
+
+/* Cria ou remove abas sem apagar o que já foi escolhido */
+function ajustarCopos(){
+  const n=quantidade(), area=$("#copos");
+  if(n){
+    while(area.children.length>n) area.lastElementChild.remove();
+    while(area.children.length<n){
+      const d=document.createElement("div");
+      d.className="copo"; d.innerHTML=htmlCopo(area.children.length);
+      area.append(d);
+    }
+    aba=Math.min(aba,n-1);
+    $("#igual").hidden=true;
+  }
+  atualizarMontagem();
+}
+
+const nomes = (raiz,name) => [...raiz.querySelectorAll(`[name=${name}]:checked`)].map(e=>produtos[e.value].nome).join(", ");
+function detalhes(raiz,campos){
+  const det=campos.map(([t,n])=>[t,nomes(raiz,n)]).filter(x=>x[1]).map(x=>x.join(": "));
+  const o=limpar(raiz.querySelector(".obs").value).trim();
+  if(o) det.push("Obs.: "+o);
+  return det;
+}
+const temSabor = (d,i) => !!d.querySelector(`[name=sab_${i}]:checked`);
+const qtdMilk = () => { const n=Number($("#qtdM").value); return Number.isInteger(n)&&n>=1&&n<=MAX_COPOS?n:0; };
+
+function atualizarMontagem(){
+  if(modo=="milk"){
+    const n=qtdMilk(), ok=n&&nomes($("#montar"),"mk");
+    $("#addMilk").disabled=!ok;
+    $("#addMilk").textContent=ok?`Adicionar ${n} milk-shake${n>1?"s":""}`:"Escolha o sabor e a quantidade";
+    return;
+  }
+  const blocos=[...$("#copos").children];
+  blocos.forEach((d,i)=>{
+    const tem=temSabor(d,i);
+    d.hidden=i!=aba;
+    const etapa=tem?Number(d.dataset.etapa||1):1;
+    d.querySelectorAll("[data-passo]").forEach(x=>x.hidden=Number(x.dataset.passo)!=etapa);
+    d.querySelectorAll(".abas [data-etapa]").forEach(x=>{ x.disabled=!tem&&x.dataset.etapa!="1"; x.classList.toggle("ativa",Number(x.dataset.etapa)==etapa); });
+    d.querySelectorAll("[data-linha]").forEach(x=>x.hidden=!d.querySelector(`[name=sab_${i}][value="${x.dataset.linha}"]`).checked);
+  });
+  $("#abas").innerHTML=blocos.map((d,i)=>`<button class="sec${i==aba?" ativa":""}" data-aba="${i}">Copo ${i+1}${d.dataset.ok&&temSabor(d,i)?" ✓":""}</button>`).join("");
+  const n=quantidade(), faltam=blocos.filter((d,i)=>!temSabor(d,i)).length, ok=n&&n==blocos.length&&!faltam;
+  $("#repetir").hidden=blocos.length<2;
+  $("#repetir").disabled=!blocos[aba]||!temSabor(blocos[aba],aba);
+  $("#add").disabled=!ok;
+  $("#add").textContent=ok?`Adicionar ${n} ${n>1?"copos":"copo"}`:!n?`Digite de 3 a ${MAX_COPOS} copos`:`Falta escolher sabor em ${faltam} ${faltam>1?"copos":"copo"}`;
+}
+
+function concluir(){
+  const blocos=[...$("#copos").children];
+  blocos[aba].dataset.ok=1;
+  const prox=blocos.findIndex(d=>!d.dataset.ok);
+  if(prox>=0) aba=prox;
+  atualizarMontagem();
+  (prox>=0?$("#abas"):$("#add")).scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+/* Copia a aba aberta para todas as outras */
+function repetir(){
+  const blocos=[...$("#copos").children], origem=blocos[aba].querySelectorAll("input,textarea");
+  blocos.forEach(d=>{
+    d.querySelectorAll("input,textarea").forEach((e,k)=>{ e.checked=origem[k].checked; e.value=origem[k].value; });
+    d.dataset.ok=1; d.dataset.etapa=blocos[aba].dataset.etapa||1;
+  });
+  atualizarMontagem();
+  $("#igual").textContent=`✅ Todos os ${blocos.length} copos ficaram iguais ao Copo ${aba+1}. Você ainda pode alterar qualquer um.`;
+  $("#igual").hidden=false;
+}
+
+function adicionar(...itens){
+  carrinho.push(...itens); render();
+  navigator.vibrate?.(30);
+  $("#toast").textContent=(itens[0].copo?"Copos adicionados":"Milk-shake adicionado")+" ✓";
+  $("#toast").hidden=false;
+  clearTimeout(window.tt); window.tt=setTimeout(()=>$("#toast").hidden=true,1800);
+}
+
+/* "Copo N" para copos, "2x Milk-shake" para os demais */
+function rotulo(i){
+  if(!i.copo) return `${i.qtd}x Milk-shake (por peso)`;
+  return `Copo ${carrinho.filter(x=>x.copo).indexOf(i)+1} - Açaí/Sorvete (por peso)`;
+}
+
+const cartao = (i,botoes="") => `<div class="card"><div class="info"><h3>${esc(rotulo(i))}</h3><p>${i.det.map(esc).join("<br>")}</p>${i.copo?`<p class="preco">${faixa(gramas(i))}</p>`:""}${botoes}</div></div>`;
+
+function render(){
+  const q=carrinho.reduce((s,i)=>s+i.qtd,0);
+  $("#barra").hidden=!q;
+  $("#barra").innerHTML=`<span>Ver pedido (${q})</span><span>⚖️ Por peso</span>`;
+  $("#itens").innerHTML=carrinho.map((i,k)=>cartao(i,`<div class="linha"><span></span><span>${i.copo?`<button class="sec" data-q="${k},-1">Remover</button>`:`<button class="sec" data-q="${k},-1" aria-label="Diminuir">−</button> <button class="sec" data-q="${k},1" aria-label="Aumentar">+</button>`}</span></div>`)).join("")||"<p>Carrinho vazio. Feche e escolha um item.</p>";
+  $("#totais").innerHTML=q?htmlResumo():"";
+  $("#enviar").disabled=!q;
+  $("#endereco").hidden=valor("tipo")!="Entrega";
+  $("#troco").hidden=valor("pag")!="Dinheiro";
+}
+
+function validar(){
+  const v=id=>limpar($("#"+id).value).trim();
+  const entrega=valor("tipo")=="Entrega", pag=valor("pag");
+  const un=marcados("unidade")[0];
+  if(!carrinho.length) return;
+  if(!un){ $("#unidades").scrollIntoView(); return alert("Escolha a unidade do pedido."); }
+  const falta=["nome",...(entrega?["rua","numero","bairro"]:[])].find(id=>!v(id));
+  if(falta){ $("#"+falta).focus(); return alert("Preencha o campo: "+$("#"+falta).placeholder); }
+  return {v,entrega,pag,unidade:CFG.unidades[un.value]};
+}
+
+function finalizar(){
+  const d=validar(); if(!d) return;
+  if(d.pag!="Pix") return enviar();
+  $("#unidadePix").textContent=d.unidade.nome;
+  $("#resumoPix").innerHTML=carrinho.map(i=>cartao(i)).join("")+htmlResumo();
+  $("#telaPix").showModal();
+}
+
+function enviar(){
+  const d=validar(); if(!d) return;
+  const {v,entrega,pag,unidade}=d;
+  let m=`🍇 *Novo pedido - ${CFG.nome}*\n🏬 Unidade: ${unidade.nome}\n👤 ${v("nome")}\n`;
+  carrinho.forEach(i=>{ m+=`\n🥤 *${rotulo(i)}*\n`+i.det.map(d=>"   "+d+"\n").join("")+(i.copo?"   "+faixa(gramas(i))+"\n":""); });
+  const r=resumoValor();
+  m+=`\n${r.texto?"💰 *"+r.texto+"*\n":""}${r.aviso}\n\n`;
+  m+=entrega?`🛵 *Entrega*\n📍 ${v("rua")}, ${v("numero")} - ${v("bairro")}${v("ref")?"\nRef.: "+v("ref"):""}`:"🏪 *Retirada no local*";
+  m+=pag=="Pix"?"\n\n💠 Pagamento: Pix (pago após a confirmação do pedido)":`\n\n💵 Pagamento: Dinheiro (${v("troco")?"troco para "+brl(num(v("troco"))):"sem troco"})`;
+  window.open(`https://wa.me/${unidade.whatsapp}?text=${encodeURIComponent(m)}`,"_blank");
+  document.querySelectorAll(".avaliarPos").forEach(b=>b.hidden=false);
+}
+
+async function copiar(){
+  const b=$("#copiar");
+  let ok=false;
+  try{ await navigator.clipboard.writeText(CFG.chavePix); ok=true; }
+  catch(e){ getSelection().selectAllChildren($("#chave")); ok=document.execCommand("copy"); }
+  b.textContent=ok?"Copiado! ✓":"Segure na chave para copiar";
+  setTimeout(()=>b.textContent="Copiar chave Pix",2500);
+}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  if(b.dataset.abrir) abrirMontagem(b.dataset.abrir);
+  if("fechar" in b.dataset) b.closest("dialog").close();
+  if(b.id=="repetir") repetir();
+  if(b.dataset.aba){ aba=Number(b.dataset.aba); atualizarMontagem(); }
+  if(b.dataset.etapa){ b.closest(".copo").dataset.etapa=b.dataset.etapa; atualizarMontagem(); }
+  if(b.dataset.bola){ const c=b.parentNode.querySelector(".bola"); c.value=Math.min(10,Math.max(1,Number(c.value)+Number(b.dataset.bola))); if($("#igual")) $("#igual").hidden=true; }
+  if(b.matches(".concluir")) concluir();
+  if(b.id=="add"){
+    const itens=[...$("#copos").children].map((d,i)=>{
+      const sab=bolasCopo(d,i);
+      return {qtd:1,copo:true,
+        bolas:sab.reduce((t,x)=>t+x.n,0),
+        nAd:d.querySelectorAll(`[name=adi_${i}]:checked,[name=cob_${i}]:checked`).length,
+        det:["Sabores: "+sab.map(x=>`${x.nome} (${x.n} ${x.n>1?"bolas":"bola"})`).join(", "),...detalhes(d,[["Adicionais","adi_"+i],["Coberturas","cob_"+i]])]};
+    });
+    $("#montar").close();
+    adicionar(...itens);
+  }
+  if(b.id=="addMilk"){
+    const item={qtd:qtdMilk(),det:detalhes($("#montar"),[["Sabores","mk"],["Adicionais","madi"],["Coberturas","mcob"]])};
+    $("#montar").close();
+    adicionar(item);
+  }
+  if(b.dataset.q){
+    const [k,d]=b.dataset.q.split(",").map(Number);
+    carrinho[k].qtd+=d; if(carrinho[k].qtd<1) carrinho.splice(k,1);
+    render();
+  }
+  if(b.id=="barra"){ render(); $("#carrinho").showModal(); }
+  if(b.id=="copiar") copiar();
+  if(b.id=="enviar") finalizar();
+  if(b.id=="enviarPix") enviar();
+  if(b.id=="enviarAv") enviarAvaliacao();
+  if(b.matches(".avaliarPos")){
+    const un=marcados("unidade")[0];
+    if(un) $("#avUnidade").value=un.value;
+    b.closest("dialog").close(); $("#carrinho").close();
+    trocarAba(true); $("#avNota").scrollIntoView({block:"center"});
+  }
+});
+let espera;
+document.addEventListener("input",e=>{
+  if(e.target.id=="qtdM"||e.target.matches("#montar .obs")&&modo=="milk") return atualizarMontagem();
+  if(e.target.id!="qtdN") return;
+  marcados("qtd").forEach(x=>x.checked=false);
+  atualizarMontagem();
+  clearTimeout(espera);
+  espera=setTimeout(ajustarCopos,600);
+});
+/* o texto de orientação some ao tocar no campo */
+document.addEventListener("focusin",e=>{ if(e.target.id=="qtdN") e.target.placeholder=""; });
+document.addEventListener("focusout",e=>{ if(e.target.id=="qtdN") e.target.placeholder=DICA_QTD; });
+document.addEventListener("change",e=>{
+  if(e.target.name=="qtd"){ clearTimeout(espera); $("#qtdN").value=""; ajustarCopos(); }
+  else if(e.target.closest("#montar")&&e.target.id!="qtdN"){ if(e.target.name?.startsWith("sab_")&&e.target.checked) e.target.closest(".copo").dataset.etapa=2; if($("#igual")) $("#igual").hidden=true; atualizarMontagem(); }
+  if(e.target.name=="tipo"||e.target.name=="pag") render();
+});
+
+$("#precoKg").textContent=brl(CFG.precoKg)+" / kg";
+$("#nomeLoja").textContent=document.title=CFG.nome;
+$("#chave").textContent=CFG.chavePix;
+$("#unidades").insertAdjacentHTML("beforeend",CFG.unidades.map((u,i)=>`<label class="op"><input type="radio" name="unidade" value="${i}"><span>${esc(u.nome)}</span></label>`).join(""));
+if(CFG.qrPix){ const q=$("#qr"); q.onload=()=>q.hidden=false; q.src=CFG.qrPix; }
+/* ===== Avaliações ===== */
+/* Reserva: usada só enquanto a planilha não tiver linhas "feedback" */
+const EXEMPLOS = [
+  {nome:"Exemplo: Maria",nota:5,valor:"Açaí cremoso e bem servido."},
+  {nome:"Exemplo: João",nota:5,valor:"Entrega rápida e atendimento ótimo."},
+  {nome:"Exemplo: Ana",nota:4,valor:"Muitas opções de adicionais."}
+];
+function mostrarAvaliacoes(reais){
+  $("#listaAv").innerHTML=(reais.length?reais:EXEMPLOS).map(a=>{
+    const n=Math.min(5,Math.max(0,parseInt(a.nota)||0));
+    return `<div class="card"><div class="info"><h3>${esc(a.nome)}</h3>${n?`<div aria-label="${n} de 5 estrelas">${"⭐".repeat(n)}</div>`:""}<p>${esc(a.valor)}</p></div></div>`;
+  }).join("");
+}
+function trocarAba(av){
+  $("#menu").hidden=av; $("#avaliacoes").hidden=!av;
+  const l=$(".logo"); l.classList.remove("gira"); void l.offsetWidth; l.classList.add("gira");
+}
+document.addEventListener("click",e=>{
+  const a=e.target.closest("#nav a");
+  if(a) trocarAba(a.getAttribute("href")=="#avaliacoes");
+});
+function enviarAvaliacao(){
+  const nota=$("#avNota").value, nome=limpar($("#avNome").value,40).trim(), texto=limpar($("#avTexto").value).trim();
+  const un=CFG.unidades[$("#avUnidade").value];
+  if(!nota||!nome||!texto||!un) return alert("Preencha a nota, o nome, o comentário e a unidade.");
+  const m=`⭐ *NOVA AVALIAÇÃO NO SITE* - Cliente: ${nome} | Nota: ${nota}/5 | Comentário: ${texto}`;
+  window.open(`https://wa.me/${un.whatsapp}?text=${encodeURIComponent(m)}`,"_blank");
+}
+$("#avUnidade").innerHTML=`<option value="">Escolha a unidade</option>`+CFG.unidades.map((u,i)=>`<option value="${i}">${esc(u.nome)}</option>`).join("");
+
+carregar();
+</script>
+</body>
+</html>
